@@ -1,5 +1,7 @@
 # 🚗 Retro Truck Racing Game
 
+[![CI](https://github.com/jasonfredriksson/autitos/actions/workflows/ci.yml/badge.svg)](https://github.com/jasonfredriksson/autitos/actions/workflows/ci.yml)
+
 A stylish side-scrolling truck racing game with dynamic terrain generation and day/night cycles.
 
 ## 🎮 Features
@@ -71,6 +73,23 @@ A stylish side-scrolling truck racing game with dynamic terrain generation and d
    ```bash
    npm run build
    ```
+
+## Testing
+
+Unit tests use Vitest and cover the pure game logic in `scoring.ts`, `terrain.ts`, `physics.ts`, `sky.ts`, and `constants.ts`.
+
+```bash
+npm run test:unit
+```
+
+End-to-end smoke tests use Playwright with a Page Object Model and [`playwright-self-healing`](https://github.com/jasonfredriksson/playwright-self-healing). Interactive controls go through `healablePage`; read-only assertions use plain Playwright locators.
+
+```bash
+npx playwright install chromium
+npm run test:e2e
+```
+
+GitHub Actions runs the production build, unit tests, and Chromium E2E suite on every push and pull request.
 
 ## 🎨 Design Philosophy
 

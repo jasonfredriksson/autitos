@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useGameLoop } from '../hooks/useGameLoop';
 import { generateTerrainSegment, type TerrainPoint } from '../utils/terrain';
 import { Truck } from '../utils/truck';
@@ -35,7 +35,24 @@ export function Game() {
   const keys = useGameControls();
   const [airTime, setAirTime] = useState(0);
 
+  const publishTestState = () => {
+    window.__autitosTestState = {
+      gameStarted,
+      x: truck.x,
+      y: truck.y,
+      speed: truck.getSpeed(),
+      velocityX: truck.velocity.x,
+      score: truck.getScore().totalScore,
+      grounded: truck.grounded,
+    };
+  };
+
+  useEffect(() => {
+    publishTestState();
+  });
+
   const update = (deltaTime: number) => {
+    publishTestState();
     if (!canvasRef.current || !gameStarted) return;
 
     // Update sky
@@ -51,7 +68,7 @@ export function Game() {
     setAirTime(truck.getAirTime());
 
     // Update score and points
-    const currentScore = truck.scoreManager.getScore();
+    const currentScore = truck.getScore();
     if (currentScore.lastTrickScore > 0 && currentScore.lastTrickScore !== lastPoints) {
       setLastPoints(currentScore.lastTrickScore);
       // Clear points after 1 second
@@ -211,7 +228,7 @@ export function Game() {
           nitro={truck.nitroFuel} 
           maxSpeed={truck.MAX_SPEED}
           score={score}
-          airTime={{ current: truck.currentAirTime, max: truck.maxAirTime }}
+          airTime={truck.getAirTime()}
         />
       </div>
     </div>

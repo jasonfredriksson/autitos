@@ -116,11 +116,15 @@ export class SoundManager {
         playPromise.then(() => {
           console.log('Background music started playing');
         }).catch(error => {
-          console.error('Error playing background music:', error);
+          if (!(error instanceof DOMException && error.name === 'NotAllowedError')) {
+            console.error('Error playing background music:', error);
+          }
           const handleUserInteraction = () => {
-            this.backgroundMusic?.play().catch(e => 
-              console.error('Error playing on user interaction:', e)
-            );
+            this.backgroundMusic?.play().catch(e => {
+              if (!(e instanceof DOMException && e.name === 'NotAllowedError')) {
+                console.error('Error playing on user interaction:', e);
+              }
+            });
             ['click', 'keydown', 'touchstart'].forEach(event => {
               document.removeEventListener(event, handleUserInteraction);
             });
