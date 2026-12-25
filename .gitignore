@@ -12,6 +12,13 @@ dist
 dist-ssr
 *.local
 
+# Test artifacts
+coverage
+test-results
+playwright-report
+blob-report
+.healing-data
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

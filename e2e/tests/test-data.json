@@ -1,0 +1,26 @@
+{
+  "app": {
+    "title": "TOYO VAN THROUGH THE DESERT",
+    "subtitle": "A game by Jason Playing Games",
+    "startButton": "START GAME",
+    "instructionsHeading": "How to Play"
+  },
+  "canvas": {
+    "width": 800,
+    "height": 600
+  },
+  "controls": {
+    "accelerate": "ArrowRight",
+    "reverse": "ArrowLeft",
+    "nitro": " "
+  },
+  "hud": {
+    "speedUnit": "KM/H",
+    "nitroLabel": "NITRO",
+    "airTimeLabel": "AIR TIME",
+    "initialScore": "000000"
+  },
+  "timing": {
+    "accelerateMs": 1200
+  }
+}

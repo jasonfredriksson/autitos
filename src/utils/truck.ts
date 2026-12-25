@@ -74,7 +74,7 @@ export class Truck {
       [EngineState.ACCELERATION]: '/sounds/mid-acceleration engine.wav',
       [EngineState.DECELERATION]: '/sounds/deceleration final.wav',
       [EngineState.REVERSE]: '/sounds/mid-acceleration engine.wav',
-      [EngineState.IDLE]: '/sounds/idle.wav'
+      [EngineState.IDLE]: '/sounds/engine.wav'
     });
     this.soundManager.setBackgroundMusic('/sounds/retro-racing-theme.wav');
     this.soundManager.playBackgroundMusic(0.5);
