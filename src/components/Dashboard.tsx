@@ -60,16 +60,16 @@ export function Dashboard({ speed, nitro, nitroActive, maxSpeed, score, airTime 
           </defs>
         </svg>
         <div className="absolute inset-0 flex items-center justify-center flex-col">
-          <span className="text-red-400 text-3xl font-bold font-digital tabular-nums">
+          <span className="text-red-400 text-2xl font-bold font-digital tabular-nums">
             {displaySpeed}
           </span>
           <span className="text-gray-300 text-xs mt-1">KM/H</span>
         </div>
       </div>
 
-      <div className="flex flex-col items-center mx-4 bg-black/30 p-4 rounded-lg">
+      <div className="flex flex-col items-center mx-2 bg-black/30 px-3 py-2 rounded-lg">
         <div className="text-gray-300 text-xs tracking-widest mb-1">SCORE</div>
-        <div className="text-yellow-400 text-4xl font-bold font-digital tabular-nums">
+        <div className="text-yellow-400 text-3xl font-bold font-digital tabular-nums">
           {score.toString().padStart(6, '0')}
         </div>
         <div className="bg-blue-900/50 px-3 py-1 rounded flex flex-col items-center">

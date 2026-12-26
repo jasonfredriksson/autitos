@@ -78,12 +78,7 @@ test.describe('Autitos smoke', () => {
       await gamePage.navigate();
     });
 
-    await test.step('Confirm the pre-start HUD', async () => {
-      await expect(gamePage.speedUnit).toBeVisible();
-      await expect(gamePage.nitroLabel).toBeVisible();
-      await expect(gamePage.airTimeLabel).toBeVisible();
-      await expect(gamePage.scoreLabel).toBeVisible();
-      await expect(gamePage.scoreReadout).toHaveText(testData.hud.initialScore);
+    await test.step('Confirm the title screen is waiting to start', async () => {
       const before = await gamePage.readTestState();
       expect(before.gameStarted).toBe(false);
       expect(before.speed).toBe(0);
@@ -93,6 +88,11 @@ test.describe('Autitos smoke', () => {
       await gamePage.startGame();
       await expect(gamePage.instructions).toHaveCount(0);
       await expect(gamePage.startButtonLocator).toHaveCount(0);
+      await expect(gamePage.speedUnit).toBeVisible();
+      await expect(gamePage.nitroLabel).toBeVisible();
+      await expect(gamePage.airTimeLabel).toBeVisible();
+      await expect(gamePage.scoreLabel).toBeVisible();
+      await expect(gamePage.scoreReadout).toHaveText(testData.hud.initialScore);
     });
 
     const started = await gamePage.readTestState();

@@ -97,9 +97,10 @@ export function Game() {
         : (title?.getBoundingClientRect().height ?? 0) +
           (subtitle?.getBoundingClientRect().height ?? 0) +
           28;
+      const hudReserve = gameStarted ? 186 : 0;
 
       const availW = Math.max(160, window.innerWidth - paddingX);
-      const availH = Math.max(120, window.innerHeight - paddingY - titleBlock);
+      const availH = Math.max(120, window.innerHeight - paddingY - titleBlock - hudReserve);
       const scale = Math.min(availW / CANVAS_WIDTH, availH / CANVAS_HEIGHT, 1);
       setStageSize({
         width: Math.round(CANVAS_WIDTH * scale),
@@ -278,62 +279,66 @@ export function Game() {
     <div className={`game-container${gameStarted ? ' is-playing' : ''}`}>
       <h1 className="game-title">TOYO VAN THROUGH THE DESERT</h1>
       <h2 className="game-subtitle">A game by Jason Playing Games</h2>
-      <div
-        className="game-canvas-container"
-        style={{ width: stageSize.width, height: stageSize.height }}
-      >
-        <canvas
-          ref={canvasRef}
-          width={CANVAS_WIDTH}
-          height={CANVAS_HEIGHT}
-          className="game-canvas"
-        />
-        {!gameStarted && (
-          <div className="game-instructions">
-            <h2>How to Play</h2>
-            <ul>
-              <li>Use LEFT and RIGHT to accelerate or reverse</li>
-              <li>Press SPACE to activate Nitro</li>
-              <li>Stay airborne to score points</li>
-            </ul>
-            <p className="game-instructions-hint">Press ENTER or SPACE to start</p>
-            <button
-              className="start-button"
-              onClick={startGame}
-            >
-              START GAME
-            </button>
-          </div>
-        )}
-        {gameStarted && paused && (
-          <div className="game-instructions game-pause" role="dialog" aria-label="Paused">
-            <h2>Paused</h2>
-            <p className="game-instructions-hint">Press ENTER to resume or ESC to toggle pause</p>
-            <div className="game-pause-actions">
-              <button className="start-button" onClick={() => setPaused(false)}>
-                RESUME
-              </button>
-              <button className="start-button start-button-secondary" onClick={resetRun}>
-                RESTART
+      <div className="game-playfield">
+        <div
+          className="game-canvas-container"
+          style={{ width: stageSize.width, height: stageSize.height }}
+        >
+          <canvas
+            ref={canvasRef}
+            width={CANVAS_WIDTH}
+            height={CANVAS_HEIGHT}
+            className="game-canvas"
+          />
+          {!gameStarted && (
+            <div className="game-instructions">
+              <h2>How to Play</h2>
+              <ul>
+                <li>Use LEFT and RIGHT to accelerate or reverse</li>
+                <li>Press SPACE to activate Nitro</li>
+                <li>Stay airborne to score points</li>
+              </ul>
+              <p className="game-instructions-hint">Press ENTER or SPACE to start</p>
+              <button
+                className="start-button"
+                onClick={startGame}
+              >
+                START GAME
               </button>
             </div>
-          </div>
+          )}
+          {gameStarted && paused && (
+            <div className="game-instructions game-pause" role="dialog" aria-label="Paused">
+              <h2>Paused</h2>
+              <p className="game-instructions-hint">Press ENTER to resume or ESC to toggle pause</p>
+              <div className="game-pause-actions">
+                <button className="start-button" onClick={() => setPaused(false)}>
+                  RESUME
+                </button>
+                <button className="start-button start-button-secondary" onClick={resetRun}>
+                  RESTART
+                </button>
+              </div>
+            </div>
+          )}
+          <GameUI
+            lastPoints={paused ? 0 : lastPoints}
+            position={{
+              x: truck.x - Math.max(0, truck.x - CANVAS_WIDTH / 3),
+              y: truck.y
+            }}
+          />
+        </div>
+        {gameStarted && (
+          <Dashboard
+            speed={truck.getSpeed()}
+            nitro={truck.nitroFuel}
+            nitroActive={truck.nitroActive}
+            maxSpeed={truck.MAX_SPEED}
+            score={score}
+            airTime={truck.getAirTime()}
+          />
         )}
-        <GameUI
-          lastPoints={lastPoints}
-          position={{
-            x: truck.x - Math.max(0, truck.x - CANVAS_WIDTH / 3),
-            y: truck.y
-          }}
-        />
-        <Dashboard
-          speed={truck.getSpeed()}
-          nitro={truck.nitroFuel}
-          nitroActive={truck.nitroActive}
-          maxSpeed={truck.MAX_SPEED}
-          score={score}
-          airTime={truck.getAirTime()}
-        />
       </div>
     </div>
   );
