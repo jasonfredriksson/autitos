@@ -93,4 +93,17 @@ describe('ScoreManager', () => {
       lastTrickScore: 0,
     });
   });
+
+  it('clears banked points and air time on reset', () => {
+    const manager = new ScoreManager();
+    manager.update(0.4, false, velocity, 0);
+    manager.update(0.016, true, velocity, 0);
+    manager.reset();
+
+    expect(manager.getScore()).toEqual({
+      totalScore: 0,
+      airTime: 0,
+      lastTrickScore: 0,
+    });
+  });
 });
