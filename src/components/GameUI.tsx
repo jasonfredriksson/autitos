@@ -1,4 +1,5 @@
 import React from 'react';
+import { CANVAS_HEIGHT, CANVAS_WIDTH } from '../utils/constants';
 
 interface GameUIProps {
   lastPoints?: number;
@@ -8,17 +9,18 @@ interface GameUIProps {
 export function GameUI({ lastPoints, position }: GameUIProps) {
   if (!lastPoints || lastPoints <= 0) return null;
 
+  const leftPercent = (position.x / CANVAS_WIDTH) * 100;
+  const topPercent = ((position.y - 40) / CANVAS_HEIGHT) * 100;
+
   return (
-    <div 
-      className="absolute transform -translate-x-1/2 -translate-y-full"
-      style={{ 
-        left: `${position.x}px`, 
-        top: `${position.y - 40}px`
+    <div
+      className="game-score-popup"
+      style={{
+        left: `${leftPercent}%`,
+        top: `${topPercent}%`,
       }}
     >
-      <div className="text-green-400 text-xl font-bold font-digital animate-bounce">
-        +{lastPoints}
-      </div>
+      +{lastPoints}
     </div>
   );
 }
