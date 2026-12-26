@@ -4,6 +4,7 @@ import { BasePage } from '../base/BasePage';
 
 export interface AutitosTestState {
   gameStarted: boolean;
+  paused: boolean;
   x: number;
   y: number;
   speed: number;
@@ -61,6 +62,22 @@ export class GamePage extends BasePage {
 
   get scoreReadout(): Locator {
     return this.page.locator('.text-yellow-400.font-digital');
+  }
+
+  get scoreLabel(): Locator {
+    return this.page.getByText('SCORE', { exact: true });
+  }
+
+  get pauseDialog(): Locator {
+    return this.page.getByRole('dialog', { name: 'Paused' });
+  }
+
+  get resumeButton(): Locator {
+    return this.page.getByRole('button', { name: 'RESUME' });
+  }
+
+  get restartButton(): Locator {
+    return this.page.getByRole('button', { name: 'RESTART' });
   }
 
   async navigate() {

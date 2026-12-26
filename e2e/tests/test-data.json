@@ -3,7 +3,8 @@
     "title": "TOYO VAN THROUGH THE DESERT",
     "subtitle": "A game by Jason Playing Games",
     "startButton": "START GAME",
-    "instructionsHeading": "How to Play"
+    "instructionsHeading": "How to Play",
+    "documentTitle": "Toyo Van Through the Desert"
   },
   "canvas": {
     "width": 800,

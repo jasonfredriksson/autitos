@@ -4,6 +4,7 @@ export interface TestData {
     subtitle: string;
     startButton: string;
     instructionsHeading: string;
+    documentTitle: string;
   };
   canvas: {
     width: number;
