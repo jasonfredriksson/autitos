@@ -2,6 +2,51 @@
 
 .font-digital {
   font-family: 'Share Tech Mono', monospace;
+  font-variant-numeric: tabular-nums;
   text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.game-dashboard {
+  position: relative;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(480px, 100%);
+  min-height: 0;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border-top: 2px solid #374151;
+  background: linear-gradient(to bottom, #111827, #1f2937);
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+  box-sizing: border-box;
+}
+
+.game-dashboard-gauge {
+  width: 96px;
+  height: 96px;
+  flex: 0 0 auto;
+}
+
+.game-dashboard-nitro {
+  width: 108px;
+  flex: 0 0 auto;
+}
+
+@media (max-width: 560px) {
+  .game-dashboard {
+    width: 100%;
+    padding: 8px;
+    gap: 6px;
+  }
+
+  .game-dashboard-gauge,
+  .game-dashboard-nitro {
+    width: 84px;
+  }
+
+  .game-dashboard-gauge {
+    height: 84px;
+  }
 }
 

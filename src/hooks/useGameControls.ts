@@ -1,10 +1,15 @@
 import { useState, useEffect } from 'react';
 
+const GAME_KEYS = new Set(['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', ' ', 'Escape']);
+
 export function useGameControls() {
   const [keys, setKeys] = useState(new Set<string>());
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (GAME_KEYS.has(e.key) || e.key === 'p' || e.key === 'P') {
+        e.preventDefault();
+      }
       setKeys(prev => new Set(prev).add(e.key));
     };
 

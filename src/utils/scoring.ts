@@ -21,6 +21,15 @@ export class ScoreManager {
     return { ...this.score };
   }
 
+  reset() {
+    this.score = {
+      totalScore: 0,
+      airTime: 0,
+      lastTrickScore: 0,
+    };
+    this.wasGrounded = true;
+  }
+
   update(deltaTime: number, isGrounded: boolean, velocity: { x: number; y: number }, rotation: number) {
     // Track when we leave the ground
     if (this.wasGrounded && !isGrounded) {

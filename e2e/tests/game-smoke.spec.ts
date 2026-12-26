@@ -28,9 +28,11 @@ test.describe('Autitos smoke', () => {
       await expect(gamePage.instructions).toBeVisible();
       await expect(gamePage.instructions).toContainText(testData.app.instructionsHeading);
       expect(await gamePage.instructions.isVisible()).toBe(true);
-      expect(await gamePage.instructionItems.count()).toBe(2);
+      expect(await gamePage.instructionItems.count()).toBe(3);
       await expect(gamePage.instructionItems.first()).toContainText('accelerate or reverse');
       await expect(gamePage.instructionItems.nth(1)).toContainText('Nitro');
+      await expect(gamePage.instructionItems.nth(2)).toContainText('airborne');
+      await expect(gamePage.page).toHaveTitle(testData.app.documentTitle);
     });
 
     await test.step('Confirm the page produced no console or runtime errors', async () => {
@@ -54,8 +56,10 @@ test.describe('Autitos smoke', () => {
       expect(box).not.toBeNull();
       expect(box!.width).toBeGreaterThan(0);
       expect(box!.height).toBeGreaterThan(0);
-      expect(box!.width).toBe(testData.canvas.width);
-      expect(box!.height).toBe(testData.canvas.height);
+      expect(box!.width).toBeLessThanOrEqual(testData.canvas.width);
+      expect(box!.height).toBeLessThanOrEqual(testData.canvas.height);
+      await expect(gamePage.canvas).toHaveAttribute('width', String(testData.canvas.width));
+      await expect(gamePage.canvas).toHaveAttribute('height', String(testData.canvas.height));
     });
   });
 
@@ -74,11 +78,7 @@ test.describe('Autitos smoke', () => {
       await gamePage.navigate();
     });
 
-    await test.step('Confirm the pre-start HUD', async () => {
-      await expect(gamePage.speedUnit).toBeVisible();
-      await expect(gamePage.nitroLabel).toBeVisible();
-      await expect(gamePage.airTimeLabel).toBeVisible();
-      await expect(gamePage.scoreReadout).toHaveText(testData.hud.initialScore);
+    await test.step('Confirm the title screen is waiting to start', async () => {
       const before = await gamePage.readTestState();
       expect(before.gameStarted).toBe(false);
       expect(before.speed).toBe(0);
@@ -88,6 +88,11 @@ test.describe('Autitos smoke', () => {
       await gamePage.startGame();
       await expect(gamePage.instructions).toHaveCount(0);
       await expect(gamePage.startButtonLocator).toHaveCount(0);
+      await expect(gamePage.speedUnit).toBeVisible();
+      await expect(gamePage.nitroLabel).toBeVisible();
+      await expect(gamePage.airTimeLabel).toBeVisible();
+      await expect(gamePage.scoreLabel).toBeVisible();
+      await expect(gamePage.scoreReadout).toHaveText(testData.hud.initialScore);
     });
 
     const started = await gamePage.readTestState();
@@ -103,6 +108,41 @@ test.describe('Autitos smoke', () => {
       expect(after.x).toBeGreaterThan(started.x);
       expect(pageErrors, pageErrors.join('\n')).toEqual([]);
       await expect(gamePage.canvas).toBeVisible();
+    });
+  });
+
+  test('starts from the keyboard and can pause or restart', async ({ healablePage }) => {
+    const gamePage = new GamePage(healablePage);
+
+    await test.step('Open the game', async () => {
+      await gamePage.navigate();
+    });
+
+    await test.step('Start with Enter', async () => {
+      await healablePage.page.keyboard.press('Enter');
+      await expect(gamePage.instructions).toHaveCount(0);
+      const started = await gamePage.readTestState();
+      expect(started.gameStarted).toBe(true);
+      expect(started.paused).toBe(false);
+    });
+
+    await test.step('Pause with Escape', async () => {
+      await healablePage.page.keyboard.press('Escape');
+      await expect(gamePage.pauseDialog).toBeVisible();
+      const paused = await gamePage.readTestState();
+      expect(paused.paused).toBe(true);
+    });
+
+    await test.step('Resume and restart from the pause card', async () => {
+      await gamePage.resumeButton.click();
+      await expect(gamePage.pauseDialog).toHaveCount(0);
+      await healablePage.page.keyboard.press('Escape');
+      await gamePage.restartButton.click();
+      await expect(gamePage.instructions).toBeVisible();
+      const reset = await gamePage.readTestState();
+      expect(reset.gameStarted).toBe(false);
+      expect(reset.paused).toBe(false);
+      expect(reset.score).toBe(0);
     });
   });
 });

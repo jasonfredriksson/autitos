@@ -1,5 +1,6 @@
 interface AutitosTestState {
   gameStarted: boolean;
+  paused: boolean;
   x: number;
   y: number;
   speed: number;

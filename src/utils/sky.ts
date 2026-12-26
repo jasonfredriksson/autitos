@@ -24,6 +24,10 @@ export class SkyManager {
     this.time = (this.time + deltaTime) % this.DAY_DURATION;
   }
 
+  reset() {
+    this.time = 0;
+  }
+
   // Returns value between 0 (midnight) and 1 (noon)
   getDayProgress(): number {
     return Math.sin(this.time / this.DAY_DURATION * Math.PI * 2) * 0.5 + 0.5;

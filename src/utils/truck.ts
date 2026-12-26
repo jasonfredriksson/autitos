@@ -35,6 +35,7 @@ export class Truck {
   public grounded: boolean = false;
   public nitroFuel: number = 100;
   public nitroActive: boolean = false;
+  public scoringEnabled: boolean = false;
   private currentMaxSpeed: number = this.MAX_SPEED;
   private targetRotation: number;
   private airRotationSpeed: number;
@@ -96,6 +97,27 @@ export class Truck {
 
   getSpeed(): number {
     return Math.abs(this.velocity.x);
+  }
+
+  reset(x: number, y: number) {
+    this.x = x;
+    this.y = y;
+    this.rotation = 0;
+    this.velocity = { x: 0, y: 0 };
+    this.grounded = false;
+    this.nitroFuel = 100;
+    this.nitroActive = false;
+    this.scoringEnabled = false;
+    this.landingBounce = 0;
+    this.lastGroundedState = false;
+    this.particles = [];
+    this.currentAirTime = 0;
+    this.maxAirTime = 0;
+    this.totalAirTime = 0;
+    this.isAccelerating = false;
+    this.isReversing = false;
+    this.scoreManager.reset();
+    this.soundManager.updateEngineSound(false, false, 0);
   }
 
   updateNitro(deltaTime: number, spacePressed: boolean) {
@@ -182,8 +204,11 @@ export class Truck {
     // Store previous grounded state
     const wasGrounded = this.grounded;
     
-    // Update score
-    this.scoreManager.update(deltaTime, this.grounded, this.velocity, this.rotation);
+    // Update score after the player has started driving, so the spawn drop
+    // does not award a free popup or points.
+    if (this.scoringEnabled) {
+      this.scoreManager.update(deltaTime, this.grounded, this.velocity, this.rotation);
+    }
 
     this.x += this.velocity.x * deltaTime;
     this.y += this.velocity.y * deltaTime;
