@@ -104,4 +104,9 @@ export class GamePage extends BasePage {
       return state;
     });
   }
+
+  meta(selector: string) {
+    return this.page.locator(selector);
+  }
+
 }

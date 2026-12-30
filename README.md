@@ -112,3 +112,7 @@ The game combines retro aesthetics with modern gameplay mechanics, featuring:
 ## 📝 License
 
 MIT License - feel free to use this code for your own projects!
+
+## Social metadata
+
+The page publishes a meta description and Open Graph tags, including an absolute preview image.
